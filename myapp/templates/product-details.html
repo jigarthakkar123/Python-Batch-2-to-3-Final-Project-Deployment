@@ -1,0 +1,78 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+</head>
+
+<body>
+   
+    <!-- Shop Details Section Begin -->
+    <section class="shop-details">
+        <div class="product__details__pic">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="product__details__breadcrumb">
+                            <a href="/">Home</a>
+                            
+                            <span>Product Details</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    
+                    <div class="col-lg-6 col-md-9">
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="tabs-1" role="tabpanel">
+                                <div class="product__details__pic__item">
+                                    <img src="{{product.product_image.url}}" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="product__details__content">
+            <div class="container">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="product__details__text">
+                            <h4>{{product.product_name}}</h4>
+                            
+                            <h3>{{product.product_price}}</h3>
+                            <p>{{product.product_desc}}</p>
+                            
+                            <div class="product__details__cart__option">
+                            {% if request.session.email %}
+                                {% if cart_flag == False %}
+                                    <a href="{% url 'add-to-cart' pk=product.pk %}" class="primary-btn">Add To Cart</a>
+                                {% else %}
+                                    <a href="{% url 'remove-from-cart' pk=product.pk %}" class="primary-btn">Remove From Cart</a>
+                                {% endif %}
+                                {% if wishlist_flag == False %}
+                                    <a href="{% url 'add-to-wishlist' pk=product.pk %}" class="primary-btn">Add To Wishlist</a>
+                                {% else %}
+                                    <a href="{% url 'remove-from-wishlist' pk=product.pk %}" class="primary-btn">Remove From Wishlist</a>
+                                {% endif %}
+                            {% else %}
+                                <a href="{% url 'login' %}" class="primary-btn">Login</a>
+                            {% endif %}
+                            </div>
+                            
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    <!-- Shop Details Section End -->
+    <!-- Related Section End -->
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'seller-header.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+</head>
+<body>
+
+    <!-- Contact Section Begin -->
+    <section class="contact spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-3">
+                    <div class="contact__text">
+                        <div class="section-title">
+                            <span>Information</span>
+                            <h2>Edit Product</h2>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                {% if msg %}
+                    <b style="color: blue;">{{msg}}</b>
+                {% endif %}
+                <div class="col-lg-9 col-md-9">
+                    <div class="contact__form">
+                        <form action="{% url 'seller-edit-product' pk=product.pk %}" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    
+                                    <select name="product_category">
+                                        {% if product.product_category == "Men" %}
+                                            <option>---Select Product Category---</option>
+                                            <option value="Men" selected>Men</option>
+                                            <option value="Women">Women</option>
+                                            <option value="Kids">Kids</option>
+                                            <option value="Accessories">Accessories</option>
+                                        {% elif product.product_category == "Women" %}
+                                                <option value="Men">Men</option>
+                                            <option value="Women" selected>Women</option>
+                                            <option value="Kids">Kids</option>
+                                            <option value="Accessories">Accessories</option>
+                                        {% elif product.product_category == "Kids" %}
+                                                <option value="Men">Men</option>
+                                            <option value="Women">Women</option>
+                                            <option value="Kids" selected>Kids</option>
+                                            <option value="Accessories">Accessories</option>
+                                        {% elif product.product_category == "Accessories" %}
+                                                <option value="Men">Men</option>
+                                            <option value="Women">Women</option>
+                                            <option value="Kids">Kids</option>
+                                            <option value="Accessories" selected>Accessories</option>
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="col-lg-6">
+                                    <input type="text" value="{{product.product_name}}" name="product_name">
+                                </div>
+                                <div class="col-lg-6">
+                                    <input type="text" value="{{product.product_price}}" name="product_price">
+                                </div>
+                                <div class="col-lg-12">
+                                    <img src="{{product.product_image.url}}" style="width: 100px;height: 100px;border-radius: 50%;">
+                                </div>
+                                <div class="col-lg-12">
+                                    <input type="file" name="product_image">
+                                </div>
+                                <div class="col-lg-12">
+                                    <textarea name="product_desc">{{product.product_desc}}</textarea>
+                                    <button type="submit" class="site-btn">Update Product</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section End -->
+</body>
+</html>
+{% endblock %}
